@@ -1,6 +1,6 @@
 """Checks for Milestone 4: pipeline/score_answers.py, the judge's agreement with you, and your results table.
 
-    python checks/check_evaluation.py
+    python checks/check_milestone_4.py
 
 Each check prints one line that starts with ✅ or ❌. A ❌ line says what to
 fix. The checks use one short made-up passage, so they work the same

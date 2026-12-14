@@ -1,6 +1,6 @@
 """Checks for Milestone 1: pipeline/parse.py and pipeline/chunk.py.
 
-    python checks/check_documents.py
+    python checks/check_milestone_1.py
 
 Each check prints one line that starts with ✅ or ❌. A ❌ line says what to
 fix. The first two checks use small made-up pages, so they work the same

@@ -46,7 +46,7 @@ The steps run in two places. `build_index.py` runs the first four, once: parse, 
 
 Each function in those files explains what it should do and what the starter version does. Replace the inside of a function and keep its name, what it takes in and what it returns.
 
-To test your work on a milestone, run its check from the `checks` folder, for example `python checks/check_documents.py` for Milestone 1. Each line starts with ✅ or ❌, and a ❌ line says what to fix.
+To test your work on a milestone, run its check from the `checks` folder: `python checks/check_milestone_1.py` for Milestone 1, `python checks/check_milestone_2.py` for Milestone 2, and so on. Each line starts with ✅ or ❌, and a ❌ line says what to fix.
 
 `settings.toml` holds the choices you can change without writing code, like the chunk size and which search to use.
 

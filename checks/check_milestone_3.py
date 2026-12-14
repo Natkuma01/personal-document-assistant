@@ -1,6 +1,6 @@
 """Checks for Milestone 3: pipeline/generate.py, and your hand scores.
 
-    python checks/check_answers.py
+    python checks/check_milestone_3.py
 
 Each check prints one line that starts with ✅ or ❌. A ❌ line says what to
 fix. The checks use two short made-up passages, so they work the same

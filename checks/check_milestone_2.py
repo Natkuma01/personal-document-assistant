@@ -1,6 +1,6 @@
 """Checks for Milestone 2: pipeline/retrieve.py, pipeline/score_search.py and your questions file.
 
-    python checks/check_search.py
+    python checks/check_milestone_2.py
 
 Each check prints one line that starts with ✅ or ❌. A ❌ line says what to
 fix. The first check uses made-up chunks, so it needs no services. The two
