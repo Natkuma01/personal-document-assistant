@@ -52,10 +52,6 @@ def show_turn(turn):
         st.write(turn["answer"].text)
         if turn["answer"].sources:
             st.caption("Sources: " + ", ".join(place(s) for s in turn["answer"].sources))
-        with st.expander("Passages the assistant was given"):
-            for chunk in turn["chunks"]:
-                st.markdown(f"**{place(chunk)}**")
-                st.text(chunk.text)
         with st.expander("What the model was given"):
             for message in build_prompt(turn["question"], turn["chunks"]):
                 st.markdown(f"**{message['role']}**")

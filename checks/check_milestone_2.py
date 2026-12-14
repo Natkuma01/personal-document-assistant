@@ -6,7 +6,8 @@ Each check prints one line that starts with ✅ or ❌. A ❌ line says what to
 fix. The first check uses made-up chunks, so it needs no services. The two
 search checks use your index in Pinecone: they take one chunk's own text
 and search for it, so that chunk should come back near the top. Each
-search costs a fraction of a cent. The last check reads your questions file.
+search costs a fraction of a cent. The last two checks read search_mode in
+settings.toml and your questions file.
 """
 
 import sys
@@ -106,6 +107,22 @@ def check_one_search(name: str, search, test_chunks: list[Chunk]) -> bool:
     return ok(f"{name} returns {K} chunks, best first, and finds a chunk from its own text.")
 
 
+def check_search_mode(searches_built: bool) -> bool:
+    """The app and python run_eval.py use the one search named by search_mode in settings.toml."""
+    mode = config.settings.search_mode
+    if mode != "shared_words":
+        return ok(f'search_mode in settings.toml is "{mode}", so that is the search the app and '
+                  "python run_eval.py use.")
+    if not searches_built:
+        return fail('search_mode in settings.toml is "shared_words", the starter search. Once '
+                    'search_by_meaning works, change that line to "meaning" and run: '
+                    'python run_eval.py --label "meaning"')
+    return fail('You built the search, but search_mode in settings.toml is still "shared_words", so the app '
+                "and python run_eval.py are still using the starter search.\n"
+                '   Fix: change that line to "meaning" or "improved", then run: '
+                'python run_eval.py --label "meaning"')
+
+
 def check_your_questions() -> bool:
     folder = config.ROOT / config.settings.documents_folder
     documents = {path.name for path in find_documents(folder)} if folder.is_dir() else set()
@@ -127,6 +144,7 @@ def main() -> None:
     results = [check_retrieval_scores()]
 
     config.require_setup()
+    searches_built = False
     problem = pinecone_calls.check_embed_model()
     if problem:
         results += [fail(problem)]
@@ -135,9 +153,11 @@ def main() -> None:
         if not test_chunks:
             results += [fail("Your index has no chunks with text to search for. Run: python build_index.py")]
         else:
-            results += [check_one_search("search_by_meaning", search_by_meaning, test_chunks),
+            searches = [check_one_search("search_by_meaning", search_by_meaning, test_chunks),
                         check_one_search("search_improved", search_improved, test_chunks)]
-    results += [check_your_questions()]
+            searches_built = all(searches)
+            results += searches
+    results += [check_search_mode(searches_built), check_your_questions()]
 
     passed = sum(results)
     print()
