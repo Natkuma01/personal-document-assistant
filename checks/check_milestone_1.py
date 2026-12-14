@@ -6,7 +6,8 @@ Each check prints one line that starts with ✅ or ❌. A ❌ line says what to
 fix. The first two checks use small made-up pages, so they work the same
 whatever your documents are. The third sends one page of a sample document
 to your chat model, which takes about 10 seconds and costs a fraction of a
-cent. The last line tries cleaning and chunking on your own documents.
+cent. The fourth reads pages_to_read_with_model in settings.toml. The last
+line tries cleaning and chunking on your own documents.
 """
 
 import sys
@@ -184,6 +185,34 @@ def check_read_page_with_model() -> bool:
     return ok(f"read_page_with_model read the fee table as a Markdown table ({len(text)} characters).")
 
 
+def check_pages_to_read_with_model() -> bool:
+    """The pages listed in settings.toml are the ones build_index.py reads with the model."""
+    listed = [str(entry) for entry in config.settings.pages_to_read_with_model]
+    if not listed:
+        return fail("pages_to_read_with_model in settings.toml is empty, so python build_index.py reads every "
+                    "page of your documents as plain text and never uses read_page_with_model.\n"
+                    '   Fix: add the page with your worst table, written as "file-name.pdf#page-number", '
+                    "then run: python build_index.py")
+
+    folder = config.ROOT / config.settings.documents_folder
+    names = {path.name for path in find_documents(folder)} if folder.is_dir() else set()
+    wrong = []
+    for entry in listed:
+        name, _, number = entry.partition("#")
+        if name not in names or not number.isdigit() or int(number) < 1:
+            wrong.append(entry)
+    if wrong:
+        what = "this page" if len(wrong) == 1 else "these pages"
+        return fail(f"pages_to_read_with_model in settings.toml names {what}, which python build_index.py cannot "
+                    f"find in {config.settings.documents_folder}/ and will skip: {', '.join(wrong)}.\n"
+                    '   Fix: write each page as "file-name.pdf#page-number", with the file name spelled exactly '
+                    "as it is in the folder.")
+
+    how_many = "1 page" if len(listed) == 1 else f"{len(listed)} pages"
+    return ok(f"pages_to_read_with_model lists {how_many}, and python build_index.py reads "
+              f"{'it' if len(listed) == 1 else 'them'} with {config.LLM_MODEL}.")
+
+
 def check_your_documents() -> bool:
     folder = config.ROOT / config.settings.documents_folder
     documents = find_documents(folder) if folder.is_dir() else []
@@ -214,7 +243,8 @@ def check_your_documents() -> bool:
 
 def main() -> None:
     print("Checking Milestone 1: pipeline/parse.py and pipeline/chunk.py\n")
-    results = [check_clean_pages(), check_chunk_pages(), check_read_page_with_model(), check_your_documents()]
+    results = [check_clean_pages(), check_chunk_pages(), check_read_page_with_model(),
+               check_pages_to_read_with_model(), check_your_documents()]
     passed = sum(results)
     print()
     if passed == len(results):
