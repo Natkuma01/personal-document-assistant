@@ -126,7 +126,9 @@ def check_declines() -> bool:
 def check_retry() -> bool:
     """The model's first reply is replaced with one that can't be read. A second call should follow."""
     if not real_replies:
-        return fail("The retry can't be checked until generate_answer returns an answer with sources.")
+        return fail("The retry can't be checked until generate_answer returns an answer with sources.\n"
+                    "   If the check for sources passed, generate.py is calling the model some other way than "
+                    "models.chat(...). Change it back: this check depends on it.")
     good_reply = real_replies[-1]
     replies = [NOT_A_REPLY, good_reply, good_reply]
     calls = []
@@ -152,11 +154,11 @@ def check_hand_scores() -> bool:
     path = config.ROOT / HAND_SCORES
     if not path.exists():
         return fail(f"{HAND_SCORES} is missing. It holds your scores for at least {SCORES_NEEDED} answers.")
-    with open(path, newline="", encoding="utf-8") as file:
+    with open(path, newline="", encoding="utf-8-sig") as file:
         rows = list(csv.DictReader(file))
     if len(rows) < SCORES_NEEDED:
         return fail(f"{HAND_SCORES} has {len(rows)} answers scored. Score at least {SCORES_NEEDED}: "
-                    "the README section on scoring answers by hand says how.")
+                    "the section on scoring answers by hand in project_2_instructions.md says how.")
     for line, row in enumerate(rows, start=2):
         correct = (row.get("correct") or "").strip().lower()
         went_wrong = (row.get("went_wrong") or "").strip().lower()

@@ -54,7 +54,7 @@ def read_rows(name: str) -> list[dict]:
     path = config.ROOT / name
     if not path.exists():
         return []
-    with open(path, newline="", encoding="utf-8") as file:
+    with open(path, newline="", encoding="utf-8-sig") as file:
         return list(csv.DictReader(file))
 
 
@@ -89,7 +89,13 @@ def check_judge_supported() -> bool:
     if good["supported"] is not True or good["answers_question"] is not True:
         return fail("judge failed a right answer. The passage says a card costs $3, and the answer says $3. "
                     f"The judge's reason: {good.get('reason', '')}")
-    wrong = judge(QUESTION.question, WRONG_NUMBER, PASSAGES)
+    try:
+        wrong = judge(QUESTION.question, WRONG_NUMBER, PASSAGES)
+    except Exception as error:
+        return fail(f"judge failed. {type(error).__name__}: {error}")
+    if not isinstance(wrong, dict) or wrong.get("supported") is None:
+        return fail("judge gave no score for a second answer: its reply could not be read. Run this again. "
+                    "If it keeps happening, pass a larger max_tokens to models.judge_chat.")
     if wrong["supported"] is not False:
         return fail("judge passed an answer of $5 as supported, but the passage says $3. "
                     "Tell the judge that numbers and amounts must match the passages.")

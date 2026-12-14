@@ -30,8 +30,10 @@ def index_problem():
     return pinecone_calls.check_embed_model()
 
 
-if index_problem():
-    st.error(index_problem())
+problem = index_problem()
+if problem:
+    index_problem.clear()  # look again on the next reload, in case the index has been built since
+    st.error(problem)
     st.stop()
 
 # ---------- This chat's history ----------
@@ -73,7 +75,7 @@ if question:
     try:
         with st.spinner("Searching the documents..."):
             answer, chunks = answer_question(question)
-    except Exception as error:
+    except (Exception, SystemExit) as error:
         st.chat_message("user").write(question)
         st.error(f"Couldn't get an answer: {error}")
         st.stop()

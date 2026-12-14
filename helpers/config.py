@@ -18,8 +18,12 @@ from dotenv import load_dotenv
 ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / ".env")
 
-with open(ROOT / "settings.toml", "rb") as file:
-    settings = SimpleNamespace(**tomllib.load(file))
+try:
+    with open(ROOT / "settings.toml", "rb") as file:
+        settings = SimpleNamespace(**tomllib.load(file))
+except tomllib.TOMLDecodeError as problem:
+    sys.exit(f"❌ settings.toml has a typing mistake: {problem}\n"
+             '   Text values need "double quotes", and a list needs [square brackets].')
 
 
 def env(name: str, default: str = "") -> str:

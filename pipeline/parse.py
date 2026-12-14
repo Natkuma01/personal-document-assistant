@@ -24,15 +24,27 @@ def read_page_with_model(pdf_path: Path, page_number: int) -> str:
     """Read one PDF page by showing it to an AI model, and return the text.
 
     Plain text extraction scrambles tables and forms. A model that can look
-    at the page as a picture can write the table out properly, for example
-    as a Markdown table.
+    at the page as a picture can write the table out properly.
 
     This is only called for the pages listed under pages_to_read_with_model
     in settings.toml. That list starts empty.
 
-    You need something that draws a PDF page as a picture: pypdfium2 and
-    pillow are in requirements.txt and are already installed. The chat model
-    has to accept pictures; not every model does.
+    What to build:
+
+    - Draw the page as a picture. pypdfium2 and pillow do this; they are in
+      requirements.txt and are already installed. page_number is 1 for the
+      first page, and pypdfium2 counts from 0.
+    - Send the picture to the chat model with models.chat, in the same
+      message as your instructions. Ask for all the text on the page as
+      Markdown, with every table as a Markdown table: one row per line,
+      with | between the cells.
+    - A full page is longer than a chat answer. models.chat cuts a reply
+      off at max_reply_tokens in settings.toml unless you pass a larger
+      limit, like this: models.chat(messages, max_tokens=3000)
+    - Return the text of the reply.
+
+    The chat model has to accept pictures; not every model does. If yours
+    doesn't, choose one that does: python setup_check.py --switch
 
     Starter version: not built yet.
     """
@@ -51,6 +63,18 @@ def clean_pages(pages: list[Page]) -> list[Page]:
     pages at once, so it can see what repeats from page to page.
 
     Return the same pages, in the same order, with their text cleaned.
+
+    What to remove:
+
+    - Lines that repeat at the top or bottom of the pages of one document,
+      such as a title or a footer.
+    - Page numbers. "Page 2 of 6" and "Page 3 of 6" are the same line with
+      a different number.
+    - Runs of one-letter lines. Text printed in a circle, such as a seal or
+      a logo, comes out one letter per line.
+
+    Keep everything else. A line that appears on only a few pages, in the
+    middle of the page, is content.
 
     Starter version: returns the pages unchanged.
     """

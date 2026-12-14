@@ -174,6 +174,10 @@ def check_read_page_with_model() -> bool:
         return fail("read_page_with_model is not built yet.")
     except SystemExit as stop:
         return fail(f"read_page_with_model stopped: {str(stop).removeprefix('❌ ')}")
+    except Exception as error:
+        return fail(f"read_page_with_model failed. {type(error).__name__}: {error}\n"
+                    "   If the error says the model does not accept pictures, choose a model that does: "
+                    "python setup_check.py --switch")
     if not isinstance(text, str) or not text.strip():
         return fail("read_page_with_model returned no text. It should return the page's text as a string.")
     # That page has a fee table. Read well, one table row holds the resident permit's code and its fee.
@@ -181,7 +185,9 @@ def check_read_page_with_model() -> bool:
     if not table_row:
         return fail("read_page_with_model returned text, but the fee table on that page did not come back as a "
                     'Markdown table with "RP-1" and "$40" in the same row. Check your prompt asks for tables '
-                    "as Markdown tables.")
+                    "as Markdown tables.\n"
+                    "   If it does, the reply may have been cut short (pass a larger max_tokens to models.chat), "
+                    "or the wrong page was read (page_number 1 is the first page).")
     return ok(f"read_page_with_model read the fee table as a Markdown table ({len(text)} characters).")
 
 

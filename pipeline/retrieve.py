@@ -66,6 +66,17 @@ def search_improved(question: str, k: int) -> list[Chunk]:
     and keeps the best. pipeline/store.py and helpers/models.py have the
     calls for both.
 
+    Whichever you build, return exactly k chunks, best first, each chunk
+    only once. Set chunk.score on each one so that a higher score means a
+    better match.
+
+    For hybrid search, merge by each chunk's position in the two lists, not
+    by its scores. The two searches score on different scales, so their
+    scores can't be added or compared.
+
+    For a reranker, first add a line to .env that names the model, like
+    RERANK_MODEL=qwen/qwen3-reranker-8b. Not every provider has a reranker.
+
     Starter version: not built yet.
     """
     raise NotImplementedError('search_improved is not built yet. That is Milestone 2. '

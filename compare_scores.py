@@ -50,7 +50,7 @@ def main() -> None:
     scores = [row for row in read_csv(HAND_SCORES) if row.get("id", "").strip()] if HAND_SCORES.exists() else []
     if not scores:
         raise SystemExit("❌ hand_scores.csv has no scores yet. Score at least ten answers by hand first.\n"
-                         '   The README section "Scoring answers by hand" says how.')
+                         '   The section "Scoring answers by hand" in project_2_instructions.md says how.')
 
     documents = {path.name for path in find_documents(config.ROOT / settings.documents_folder)}
     questions = {q.id: q for q in load_questions(config.ROOT / settings.questions_file, known_files=documents)}
@@ -98,7 +98,8 @@ def main() -> None:
             disagreements.append((row["id"], you_say, judge_says, verdict["reason"]))
 
     if compared == 0:
-        raise SystemExit("❌ None of your hand scores could be compared. Check the id and run columns of hand_scores.csv.")
+        raise SystemExit("❌ None of your hand scores could be compared. Check the id and run columns of hand_scores.csv.\n"
+                         "   If you changed questions_file in settings.toml since those runs, set it back to the file they used.")
 
     print()
     for question_id, you_say, judge_says, reason in disagreements:

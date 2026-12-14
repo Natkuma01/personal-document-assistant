@@ -19,6 +19,8 @@ FILE_TYPES = (".pdf", ".txt", ".md")
 
 def find_documents(folder: Path) -> list[Path]:
     """The documents in a folder that this project can read, in name order."""
+    if not folder.is_dir():
+        raise SystemExit(f"❌ There is no folder named {folder.name}. Check documents_folder in settings.toml.")
     return sorted(path for path in folder.iterdir() if path.suffix.lower() in FILE_TYPES)
 
 

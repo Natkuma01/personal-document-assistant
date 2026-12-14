@@ -25,11 +25,24 @@ def chunk_pages(pages: list[Page]) -> list[Chunk]:
     say where it was found. A chunk that begins on one page and ends on the
     next has a first_page and a last_page that differ.
 
-    Every chunk needs an id of its own. chunk_size in settings.toml says how
-    many characters go in one chunk.
+    Every chunk needs an id of its own.
 
-    Starter version: cuts each page every chunk_size characters, wherever
-    that falls. It cuts through the middle of sentences and tables.
+    What to build:
+
+    - Cut at the end of a paragraph or a sentence, never in the middle of
+      one. A blank line marks the end of a paragraph.
+    - chunk_size in settings.toml is the number of characters to aim for,
+      not a hard limit. A chunk can be a little longer so that a paragraph
+      stays whole.
+    - Keep a table in one chunk, even when it continues on the next page.
+      That chunk's last_page is then the later page. A table here means
+      lines that start with |, which is how a table is written in Markdown.
+      Pages read with read_page_with_model in pipeline/parse.py have them.
+      Plain text extraction does not mark where a table is.
+
+    Starter version: cuts each page every chunk_size characters, at that
+    exact character, even in the middle of a word. It cuts through the
+    middle of sentences and tables.
     """
     size = config.settings.chunk_size
     chunks = []

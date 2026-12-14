@@ -31,7 +31,7 @@ search_mode = "shared_words"
 
 # ---------- The app ----------
 app_title = "Document Assistant"
-max_reply_tokens = 500         # the longest answer allowed, in tokens
+max_reply_tokens = 500         # the longest reply allowed, in tokens, unless a call passes its own limit
 max_questions_per_visit = 20   # the most questions one visitor can ask
 
 # ---------- Cost ----------

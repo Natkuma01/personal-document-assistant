@@ -9,8 +9,13 @@ The starter pastes the chunks above the question and passes on whatever the
 model says. In this milestone you make the assistant answer only from the
 passages, list its sources, and say when your documents don't cover a
 question.
+
+The model's reply comes back as structured data: text in a fixed format
+that code can read. JSON is the usual format. The reply has three parts:
+the answer, the sources, and whether the documents covered the question.
 """
 
+# Keep calling the model as models.chat(...). checks/check_milestone_3.py depends on it.
 from helpers import models
 from helpers.shapes import Answer, Chunk
 
@@ -21,10 +26,12 @@ SYSTEM_PROMPT = """You are a helpful AI assistant."""
 def generate_answer(question: str, chunks: list[Chunk]) -> Answer:
     """Write an answer to the question from the chunks that were found.
 
-    Once read_reply checks the model's reply, this is where a reply that
-    fails a check is dealt with: ask the model once more, showing it its
-    first reply and what was wrong with it. A reply that can't be checked
-    should not be shown as an answer.
+    What to build: call the model, then check the reply with read_reply.
+    If read_reply raises an error, ask the model one more time: add its
+    first reply and what was wrong with it to the messages, and call the
+    model again. If the second reply also fails, raise an error. A reply
+    that can't be checked should not be shown as an answer. python
+    run_eval.py records the error for that question, and the app shows it.
 
     Starter version: calls the model once and uses whatever comes back.
     """
@@ -60,6 +67,17 @@ def read_reply(reply: str, chunks: list[Chunk]) -> Answer:
     An Answer has the text to show, the sources it came from, and `covered`:
     False when the documents don't have the answer. One source names a file
     and a page: see Source in helpers/shapes.py.
+
+    What to build: your prompt asks the model to reply as structured data,
+    usually a JSON object with three fields: the answer, the sources and
+    covered. This function reads that reply and checks it:
+
+    1. The reply can be read as that format. Models often put a line of
+       three backticks before and after the JSON, so remove those lines
+       first.
+    2. All three fields are there, and each holds the right kind of value.
+    3. Every source is one of the chunks that were given. Make each Source
+       from that chunk's source, first_page and last_page.
 
     When the reply fails a check, raise an error that says what is wrong,
     for example: raise ValueError("The reply is not a JSON object.")

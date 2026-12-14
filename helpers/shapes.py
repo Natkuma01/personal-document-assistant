@@ -1,4 +1,5 @@
-"""The three kinds of data that pass between the parts of the assistant.
+"""The kinds of data that pass between the parts of the assistant: a page, a
+chunk, a source and an answer.
 
 You don't need to change this file. Read it once so the names make sense.
 """
