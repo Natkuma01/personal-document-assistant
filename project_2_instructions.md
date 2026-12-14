@@ -12,7 +12,7 @@ In this project you'll build a chat assistant that answers questions from a set 
 
 The starter repository comes out in Session 9. You'll create your own copy from a template, the same way you did for Project 1. There is nothing to install before then.
 
-Before Session 9, do these three things:
+Before starting, do these three things:
 
 1. **Choose your documents.** Collect 10 to 30 documents on a topic you know well. You need to know the topic, because you'll be the one deciding whether an answer is right. Include at least one PDF that has a table in it.
 2. **Write 12 questions.** Write 10 questions your documents can answer. For each one, note the answer and where it is found: which document and which page. Then write 2 questions that sound related but that your documents can't answer.
