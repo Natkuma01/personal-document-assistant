@@ -231,8 +231,9 @@ In Milestone 3 you read at least ten answers yourself and decide whether each on
 
 1. Run `python run_eval.py --label "what you changed"`, then open the newest file in the `runs` folder.
 2. For each answer, compare the `answer` column with the `expected_answer` column.
-3. For a wrong answer, compare `retrieved` with `expected_sources`. If the page with the answer is not in `retrieved`, the search missed it. If the page is there, the answer went wrong.
-4. Add a line to `hand_scores.csv`.
+3. For a wrong answer, compare `retrieved` with `expected_sources`. If the page with the answer is not in `retrieved`, the search missed it.
+4. If the page is there, read the passages before you decide. A page is cut into several chunks, and the search may have returned a chunk from the right page that doesn't hold the answer. Ask the same question in the app and open "What the model was given". If the text with the answer is not there, the search missed it. If it is there, the answer went wrong.
+5. Add a line to `hand_scores.csv`.
 
 | Column | What goes in it |
 | --- | --- |
