@@ -158,7 +158,10 @@ if switching or not embed_model:
 print(f"Sending a test sentence to {embed_model} at {embed_provider} ...")
 try:
     response = openai.OpenAI(base_url=embed_base_url or base_url, api_key=embed_key or key).embeddings.create(
-        model=embed_model, input=["Where can I park during a snow emergency?"], encoding_format="float")
+        model=embed_model, input=["Where can I park during a snow emergency?"], encoding_format="float",
+        # Added by hand so NVIDIA's embedding models pass this check: they require input_type.
+        # Same setting as in helpers/models.py. Remove it if you switch embedding provider.
+        extra_body={"input_type": "passage"})
     dimension = len(response.data[0].embedding)
 except Exception as error:
     message = explain(error, embed_provider, embed_model)

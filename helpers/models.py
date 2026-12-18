@@ -131,6 +131,11 @@ def embed(texts: list[str]) -> list[list[float]]:
             model=config.EMBED_MODEL,
             input=batch,
             encoding_format="float",  # plain numbers; not every provider supports the default
+            # Added by hand so NVIDIA's embedding models work: they refuse to run unless each
+            # request says what kind of text it is. "passage" means a document chunk. (A question
+            # would ideally say "query", but this simple version sends "passage" for everything.)
+            # Other providers ignore it or may reject it, so remove this line if you switch.
+            extra_body={"input_type": "passage"},
         ))
         requests["embedding"] += 1
         # Providers don't always send results back in order, so sort by each

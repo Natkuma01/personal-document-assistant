@@ -1,0 +1,211 @@
+"id","question","expected_answer","answer","said_covered","cited","expected_sources","retrieved","recall","precision","checks","judge","seconds","error"
+"q01","What is the fine for violation code V-113?","$75, for parking in a bike lane. It rises to $110 if unpaid after 21 days.","I can't find V-113 in the material provided. The excerpt of Section 8's fine table is cut off — only the first three rows survive in the text:
+
+| Violation Code | Fine | Fine if unpaid after 21 days |
+|---|---|---|
+| V-101 — No permit in a permit zone | $50 | $75 |
+| V-102 — Expired meter | $30 | $45 |
+| V-103 — Permit or visitor pass used on the wrong vehicle | (amount cut off) | (cut off) |
+
+Anything after that — including a V-113 — would have appeared in the portion of the table that wasn't included. Since this is also a fictional, sample teaching document, I don't want to guess at a figure that isn't actually in the text.
+
+If you can paste the rest of the Section 8 table, I can read the V-113 amount and its unpaid-after-21-days amount off for you. (For reference, the pattern in the visible rows is that the second column is 1.5× the first, so it's plausible that pattern holds — but I'd rather confirm it than present an inference as fact.)","True","","parking-permit-regulations.pdf#3","parking-permit-regulations.pdf#2; impact-report-curb-cameras.pdf#2; parking-permit-regulations.pdf#1; parking-permit-regulations.pdf#1","","","phrase_match=pass","","4.7",""
+"q02","Which streets are in permit zone Z4?","Quarry Road and Scholars Way.","I can't answer that from what's here — none of the provided documents contain a list or map of permit zones.
+
+**What's in the materials:**
+
+- **Council order (ID #26-0301, Councilor Raman)** — directs the Director of Parking to report the number of resident permits issued in each permit zone in calendar year 2025. It mentions zone ""Z1"" and Foundry Square, but doesn't define any zone boundaries.
+- **Residential Parking Permit Regulations (adopted June 3, 2025)** — only fragments are included: §1.1 (purpose), §5.2 (visitor passes, 3 books/year limit), §6 (street cleaning schedule), and the §10.64.b.2 camera provision.
+- **Municipal Code §10.64.b.2** — limits camera use to Section 8 violations, requires officer review, bars tracking/identification use.
+
+A zone designation list or map would typically be in a **schedule/exhibit** to the Traffic Commission regulations, or in the underlying **Council resolution establishing the permit parking program** — neither of which appears in these excerpts.
+
+**To find it, I'd suggest:**
+
+1. The full Residential Parking Permit Regulations — check for an appendix or exhibit listing zones.
+2. The original ordinance/resolution that created the permit zones (the Traffic Commission's adopted regulations here are numbered §1–§10, so a zones schedule may be separate).
+3. A direct request to the Director of Parking, who is already required to report by zone under Order 26-0301.
+
+If you can share the missing pages or the establishing resolution, I can pull the Z4 street list out for you.","True","","parking-permit-regulations.pdf#2","council-minutes-2026-03-12.pdf#2; parking-permit-regulations.pdf#1; parking-permit-regulations.pdf#2; impact-report-curb-cameras.pdf#2","","","phrase_match=fail","","5.0",""
+"q03","How much does a senior resident parking permit cost?","$10 a year.","I can't tell from what's here — the fee amounts are missing from this document.
+
+Section 3 sets up a table with a ""Permit type"" column and presumably a ""Fee"" column, but the text I have only reproduces the permit type names:
+
+- Resident permit
+- Second vehicle permit
+- Senior resident permit (age 65 or older)
+- Caregiver permit
+- Visitor pass book (10 one-day passes)
+- Business…
+
+The actual dollar figures are cut off. The only fee stated anywhere in the excerpt is in item 4.3, Councilor Zabriskie's ordinance to raise the **resident** permit fee from $40 to $50 effective July 1, 2026 — and even that ordinance's disposition is truncated (""Councilor Oyelaran asked that the Finance Committe…""), so I don't know whether it passed or what it says about senior permits.
+
+A couple of things I *can* say about senior permits:
+
+- They're a distinct permit type available to residents aged 65 or older.
+- Unless the table says otherwise, they run July 1 through the following June 30, and fees are not prorated.
+
+If you can paste the rest of the Section 3","True","","parking-permit-regulations.pdf#1","parking-permit-regulations.pdf#1; parking-permit-regulations.pdf#1; council-minutes-2026-03-12.pdf#2; council-minutes-2026-03-12.pdf#3","","","phrase_match=fail","","5.2",""
+"q04","How much does a resident parking permit cost per year?","$40. A raise to $50 was proposed at the March 12, 2026 council meeting but was sent to the Finance Committee and not adopted.","**$40 per year now, rising to $50 per year on July 1, 2026.**
+
+Details from the minutes:
+
+- **Ordinance (ID # 26‑0303), by Councilor Zabriskie** amends Section 3 of the Residential Parking Permit Regulations to raise the annual resident permit fee **from $40 to $50, effective July 1, 2026**.
+- The stated reason: the fee has not changed since 2019 and no longer covers the cost of running the permit program.
+- The item is marked **RESULT: APPROVED** (Councilor Oyelaran raised a question about the Finance Committee before the vote).
+
+Two caveats: (1) the page you've pasted is a scrambled/fragmented excerpt, so the ""APPROVED"" label sits next to an incomplete sentence about the Finance Committee — you'd want to confirm on the full minutes that it attaches to 4.3 rather than an earlier item; and (2) the $50 rate only applies to permits issued on or after July 1, 2026, so permits purchased","True","","parking-permit-regulations.pdf#1","council-minutes-2026-03-12.pdf#3; parking-permit-regulations.pdf#1; council-minutes-2026-03-12.pdf#2; impact-report-curb-cameras.pdf#3","","","phrase_match=pass","","4.8",""
+"q05","How long do I have to fight a parking ticket?","21 days from the date on the ticket.","The document you've shared doesn't answer that question. It's a set of Larkhaven City Council minutes (and it looks incomplete — the text jumps mid-sentence in several places, e.g., ""The meeting wa—ed"" and ""Director Vreeland said the vendor deletes —"").
+
+What it *does* cover related to parking:
+
+- **Order 26-0301** (Councilor Raman): a request that the Director of Parking report the number of resident parking permits issued per zone in 2025, due to concerns about zone Z1 near Foundry Square.
+- **Automated enforcement cameras**: approved to be tested at four locations (bus stop, fire hydrant, crosswalk, loading zone). Details mentioned include:
+  - a **five-minute grace period** before a violation is recorded,
+  - a **parking control officer reviews every violation** before a ticket is mailed,
+  - vendor deletes photographs once a ticket is resolved,
+  - cameras don't record sound or identify faces,
+  - amended to require an annual written camera report to Council each January.
+
+None of that addresses appeal or contest deadlines.
+
+**Where to actually find it:**
+
+1. **The ticket itself** — contest deadlines are almost always printed on the back or on the notice of violation.
+2. **The City Clerk's office** — the document's own disclaimer tells you to verify with the City Clerk rather than rely on these minutes.
+3. **Municipal Code / parking regulations** — look for the chapter on ""Appeals,"" ""Contests,"" or ""Hearings.""","True","","parking-permit-regulations.pdf#3","council-minutes-2026-03-12.pdf#1; council-minutes-2026-03-12.pdf#2; council-minutes-2026-03-12.pdf#4; council-minutes-2026-03-12.pdf#4","","","phrase_match=fail","","4.9",""
+"q06","Where can I leave my car when the city declares a snow emergency?","In the Mill Street municipal lot or the Quarry Road garage, at no charge.","I can't answer that from what you've shared — here's why:
+
+**The excerpt doesn't cover snow emergencies.** The pages provided deal with a surveillance/automated-enforcement ordinance (item 10.64.b.7 on public access to collected data, 10.64.b.8 on third-party data sharing, camera retention schedules, and the license-plate camera's 5-minute grace period). Nothing in the visible text addresses winter parking, snow routes, or emergency parking declarations.
+
+**Also, the document is incomplete.** It's marked ""Page 1 of 6,"" but the content jumps around — the opening ceremonies section, then a gap, then page 3 with the surveillance material. The remaining pages may contain other agenda items, though nothing suggests they'd cover parking during snow events either.
+
+**And Larkhaven is fictional**, so there's no real municipal code to look up. If you're using this as a teaching exercise, the answer would depend on whatever materials your course provides.
+
+---
+
+**For a real city, snow emergency parking info is typically found in:**
+
+- The city's **municipal code or parking regulations chapter** — usually a ""Snow Emergency Parking"" section defining parking bans on designated snow routes
+- **Street signs** marking designated snow routes (often red or differently colored curbs/signs)
+- The **city website or public works department** — most post active bans during declared events, sometimes by phone line or text alert service
+- **The mayor's or city manager's emergency declaration","True","","parking-permit-regulations.pdf#2","council-minutes-2026-03-12.pdf#1; impact-report-curb-cameras.pdf#2; impact-report-curb-cameras.pdf#3; impact-report-curb-cameras.pdf#3","","","phrase_match=fail","","5.2",""
+"q07","Which councilors voted against the Harbor Avenue bike lane?","Councilor Zabriskie and Councilor Achterberg.","The minutes don't include a roll call or tally for item #26-0302 — the record only says ""APPROVED"" — so no formal ""no"" votes are documented.
+
+What the minutes do show is opposition from two councilors:
+
+- **Councilor Zabriskie** — said she could not support the resolution because it removes 22 parking spaces and the Harbor Avenue businesses hadn't been consulted.
+- **Councilor Achterberg** — agreed with Zabriskie and asked that the item go to committee first; the motion to refer failed.
+
+So Zabriskie and Achterberg are the only councilors identified as opposed, but the excerpt provided (which is also partially garbled — the ward listing cuts off at ""Ward Th"") doesn't record how anyone actually voted. You'd need the full roll call or the council's vote record to confirm whether they voted against it, abstained, or were absent.","True","","council-minutes-2026-03-12.pdf#2","council-minutes-2026-03-12.pdf#2; council-minutes-2026-03-12.pdf#2; council-minutes-2026-03-12.pdf#6; impact-report-curb-cameras.pdf#3","","","phrase_match=pass","","3.5",""
+"q08","How much is the city paying for snow plowing?","Up to $1,200,000 over 36 months, under a contract with Brightway Hauling LLC.","I can't find any information about snow plowing in the material you've shared. Here's what's actually present:
+
+1. **A fragment of a surveillance/photography data-retention policy** (ticket photos deleted within 24 hours or 30 days; ticket records kept 7 years without the photo) — cut off mid-sentence at ""d. Public access.""
+2. **Larkhaven Residential Parking Permit Regulations**, adopted June 3, 2025 — only the header and the first sentence of Section 1.1 appear.
+3. **City Council Meeting Minutes, March 12, 2026** — pages 2–6 of 6 referenced, but only the opening ceremonies note and Item 3.1 (a Grant of Location for Northlight Electric) are shown.
+
+None of these mention snow and ice control, winter operations, or a public works contract. Also, the pages appear truncated, so if snow plowing is discussed later in the March 12 minutes or in the full parking regulations, that text isn't included here.
+
+To answer your question, you'd likely need one of:
+- The complete March 12, 2026 council minutes (consent agenda, new business, or any Public Works/franchise reports)
+- The City's annual operating budget or Public Works Department budget
+- Any snow removal services contract or bid award documents
+- An emergency/emergency-services appropriation, if one was declared
+
+If you can paste the missing pages or the relevant budget document, I can pull the figure out for you.","True","","council-minutes-2026-03-12.pdf#4","impact-report-curb-cameras.pdf#3; parking-permit-regulations.pdf#1; council-minutes-2026-03-12.pdf#1; council-minutes-2026-03-12.pdf#2","","","phrase_match=fail","","7.3",""
+"q09","How often does the Director of Parking have to report to the council about the curb cameras?","Once a year, in writing, each January.","**Annually — once a year, each January.**
+
+Councilor Okonkwo-Hale's amendment, which was approved (and the item passed ""APPROVED AS AMENDED""), requires the Director of Parking to submit a **written report on the cameras to the Council each January**.
+
+A couple of related points for context:
+
+- Before the amendment, the Public Safety committee had recommended approval with members merely *asking* for ""regular reporting"" on how the cameras are used — an unenforceable request. The amendment converted that into a fixed annual deadline.
+- This is separate from Order ID #26-0301 (Councilor Raman), which directs the Director to report on resident parking permit numbers by zone; that order is a one-time request for calendar year 2025 data, not a recurring reporting requirement.","True","","council-minutes-2026-03-12.pdf#4","council-minutes-2026-03-12.pdf#2; council-minutes-2026-03-12.pdf#4; council-minutes-2026-03-12.pdf#4; impact-report-curb-cameras.pdf#1","","","phrase_match=pass","","6.1",""
+"q10","How long can a car stop in a no-parking area before a curb camera records a violation?","5 minutes.","**Five minutes.**
+
+Under the proposal, a driver gets a **five‑minute grace period**:
+
+- When a vehicle stops in a designated no‑parking area (e.g., a bus stop, fire hydrant, crosswalk, or loading zone), the camera photographs the license plate and logs the **arrival time** and the **departure time**.
+- If the vehicle **leaves within 5 minutes**, it is **not** recorded as a violation.
+- A violation is only logged if the vehicle stays **longer than 5 minutes**.
+
+Even after that, no ticket is automatic — a **parking control officer reviews every recorded violation** before a ticket is mailed.","True","","impact-report-curb-cameras.pdf#2","impact-report-curb-cameras.pdf#2; impact-report-curb-cameras.pdf#2; council-minutes-2026-03-12.pdf#4; impact-report-curb-cameras.pdf#3","","","phrase_match=pass","","2.6",""
+"q11","How long does the city keep the record of a ticket issued by a curb camera?","7 years. The photograph is deleted sooner, within 30 days after the ticket is resolved.","**Seven years.**
+
+Under the Larkhaven curb-camera program, the City retains the ticket record — *without the accompanying photograph* — for 7 years, the same as it does for every other parking ticket.
+
+The photograph itself is kept on a shorter schedule:
+
+| Item | Retention |
+|---|---|
+| Photograph (general) | Kept until the ticket is paid, dismissed, or decided on appeal; deleted within 30 days after that |
+| Photograph of a vehicle that left within the grace period | Deleted within 24 hours |
+| Ticket record (no photograph) | 7 years |
+
+So after the photo is deleted, the underlying ticket file continues to exist for seven years, but stripped of the image.","True","","impact-report-curb-cameras.pdf#3","impact-report-curb-cameras.pdf#3; impact-report-curb-cameras.pdf#3; council-minutes-2026-03-12.pdf#4; parking-permit-regulations.pdf#1","","","phrase_match=pass","","2.5",""
+"q12","Where is the curb camera that protects a fire hydrant?","42 Mill Street.","**Not specified in the record.**
+
+The item only says the cameras ""would be tested at four locations where illegal parking blocks a bus stop, a fire hydrant, a crosswalk and a loading zone."" No street addresses, cross streets, or other identifiers are given for any of the four test sites — including the fire-hydrant site — so there's no way to determine from this document which specific location the fire-hydrant camera is (or would be) installed at.
+
+What the record *does* tell us about that unit:
+
+- It's one of four pilot/test cameras, not a permanent deployment.
+- It watches a single no-parking area (a fire hydrant zone).
+- It's a small camera on a post, supplied by CurbSight Inc.
+- A driver gets a five-minute grace period before a violation is recorded.
+- A parking control officer reviews every violation before a ticket is mailed.
+- License plate photographs are deleted by the vendor after a ticket is resolved; no audio recording or facial identification.
+
+If you need the actual location, that would have to come from somewhere outside this document — e.g., the Parking Department's implementation plan, the pilot agreement with CurbSight Inc., or a public-records request. Under the amendment Councilor Okonkwo-Hale added, the Director of Parking must submit a written report to Council each January, which may or may not list the specific sites.","True","","impact-report-curb-cameras.pdf#3","impact-report-curb-cameras.pdf#2; council-minutes-2026-03-12.pdf#4; council-minutes-2026-03-12.pdf#4; impact-report-curb-cameras.pdf#1","","","phrase_match=fail","","5.3",""
+"q13","What fine does a driver get if the curb camera on Mill Street catches them?","$100. The Mill Street camera protects a fire hydrant, and the fine for parking within 10 feet of a hydrant is $100 ($150 if unpaid after 21 days).","**Short answer: I can't tell you the dollar amount from what's in front of me — the two tables that would answer the question are both cut off.**
+
+Here's what I can piece together","True","","impact-report-curb-cameras.pdf#3; parking-permit-regulations.pdf#3","parking-permit-regulations.pdf#2; impact-report-curb-cameras.pdf#2; impact-report-curb-cameras.pdf#3; council-minutes-2026-03-12.pdf#2","","","phrase_match=fail","","4.5",""
+"q14","Can I appeal a ticket from a curb camera, and how long do I have?","Yes. Camera tickets are appealed the same way as any other ticket, within 21 days of the date on the ticket.","**Short answer: this document doesn't say.** The form fragment you've","True","","impact-report-curb-cameras.pdf#4; parking-permit-regulations.pdf#3","council-minutes-2026-03-12.pdf#4; impact-report-curb-cameras.pdf#2; impact-report-curb-cameras.pdf#2; impact-report-curb-cameras.pdf#3","","","phrase_match=fail","","5.0",""
+"q15","Did the City Council approve the curb cameras, and when do they start issuing tickets?","Yes, on March 12, 2026, with an amendment requiring a yearly report. Enforcement begins April 6, 2026 at two locations and April 20, 2026 at the other two.","I don't see anything about curb cameras in the material you've shared. The excerpt contains only fragments of the March 12, 2026 minutes:
+
+- **Section 1 / 1.1** – Opening ceremonies, recess, and the roll call (ID # 26-0290), which was placed on file
+- **Section 3.1** – A Grant of Location (ID # 26-0277) for Northlight Electric to install 40 feet of conduit on Alder Street — approved
+- **Section 4.1** – An Order by Councilor Raman (ID # 26-0301) directing the Director of Parking to report the number of resident parking permits issued per zone in 2025, prompted by complaints from residents near Foundry Square
+
+There's no agenda item, motion, or discussion mentioning cameras, automated enforcement, ticketing, or citations. The only parking-related item is Raman's information request, which — as far as this text shows — just calls for a report on permit counts, not enforcement authority or an implementation date.
+
+A couple of things worth noting: the document is marked ""Page 1 of 6,"" but the text you pasted appears to be a partial extract that jumps around (page 1 through 2, with a gap), so the remaining four pages may well contain the item you're thinking of. Also, the document carries a notice that it is *not* the official version of the minutes and directs readers to verify with the City Clerk — so even if you find a camera item, that caveat","True","","council-minutes-2026-03-12.pdf#4; impact-report-curb-cameras.pdf#3","council-minutes-2026-03-12.pdf#1; council-minutes-2026-03-12.pdf#1; council-minutes-2026-03-12.pdf#2; council-minutes-2026-03-12.pdf#2","","","phrase_match=fail","","6.1",""
+"q16","How much does a parking permit for a motorcycle cost?","The documents do not say.","The documents you've provided don't address motorcycle permits at all. There's no mention of motorcycles, mopeds, or any vehicle-class-specific permit pricing.
+
+What the documents do say about pricing:
+
+- **Current fee:** $40 annually for a resident permit (the fee has been unchanged since 2019, per Councilor Zabriskie).
+- **Proposed fee:** $50 annually, effective July 1, 2026 — this was an ordinance referred from the March 12, 2026 council meeting (ID # 26-0303), and Councilor Oyelaran asked that the Finance Committee review it, so it's not clear the increase was adopted.
+
+A couple of caveats: Section 2.1 is cut off mid-sentence (""registered and insured at their Larkha…""), so the eligibility rules that would determine which vehicles can get permits aren't visible. And the fee schedule itself appears in a section not included in these excerpts.
+
+If you have the full Residential Parking Permit Regulations, the vehicle eligibility provisions in Section 2 would be the place to look for whether motorcycles are covered and at what rate.","True","","","impact-report-curb-cameras.pdf#3; parking-permit-regulations.pdf#1; parking-permit-regulations.pdf#1; council-minutes-2026-03-12.pdf#3","","","phrase_match=fail","","4.4",""
+"q17","What is the fine for parking in an electric vehicle charging space?","The documents do not say.","I don't see anything about electric vehicle charging spaces in what you've shared, so I can't give you a fine amount from this document.
+
+Here's what the excerpts you provided actually contain:
+
+**Residential Parking Permit Regulations (Larkhaven, adopted June 3, 2025)**
+- Section 1 — Purpose and definitions (permits don't reserve or guarantee a space; definitions of ""resident,"" ""household,"" ""Director"")
+- Section 2 — Who can get a permit (resident applying for a vehicle registered/insured at their Larkhaven address) — this is cut off mid-sentence
+
+**References to other sections that aren't included:**
+- **Section 8** — lists the violations enforced (presumably where an EV-charging-space violation would be described)
+- **Section 9** — appeals process
+- Also unshown: any fee schedule and enforcement/penalty schedule
+
+**A separate surveillance policy document** (municipal code 10.64.b) — covering camera use for parking enforcement, the access-log review by the City Auditor, and employee discipline for misuse.
+
+If the fine you're looking for is in this same regulations document, it would most likely be in **Section 8** (the violation list) or an enforcement/fines","True","","","impact-report-curb-cameras.pdf#2; parking-permit-regulations.pdf#1; impact-report-curb-cameras.pdf#4; parking-permit-regulations.pdf#1","","","phrase_match=fail","","4.8",""
+"q18","Who is the mayor of Larkhaven?","The documents do not say.","I don't have that information — and the document you've shared wouldn't provide it anyway.
+
+A couple of things worth noting:
+
+1. **Larkhaven is fictional.** The pages are marked ""Sample document for teaching,"" so Larkhaven is an invented city created for a class or training exercise (it appears to be about municipal surveillance policy and residential parking permit rules). There is no real mayor.
+
+2. **The excerpt doesn't name one.** The text you've pasted covers:
+   - Surveillance technology reporting requirements (10.64.b.3, b.4, b.5, b.10) — what data is captured, who can access it, safeguards, and City Auditor oversight
+   - The opening of the Traffic Commission's Residential Parking Permit Regulations (Section 1, purpose and definitions)
+   
+   The only officials mentioned are generic roles: the Director of Parking, the City Auditor, parking control officers, and 311 staff. No elected officials are named.
+
+If your assignment or reading actually requires identifying Larkhaven's mayor, it would have to be stated somewhere else in the course materials — perhaps a cover memo, scenario brief, or a different page of the same packet. If you can share that, I'm happy to help you find it.","True","","","impact-report-curb-cameras.pdf#2; impact-report-curb-cameras.pdf#2; impact-report-curb-cameras.pdf#4; parking-permit-regulations.pdf#1","","","phrase_match=fail","","4.7",""
