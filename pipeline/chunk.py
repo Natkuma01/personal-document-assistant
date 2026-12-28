@@ -18,6 +18,8 @@ from helpers import config
 from helpers.shapes import Chunk, Page
 
 
+import re
+
 def chunk_pages(pages: list[Page]) -> list[Chunk]:
     """Cut the pages into chunks.
 
@@ -45,17 +47,76 @@ def chunk_pages(pages: list[Page]) -> list[Chunk]:
     middle of sentences and tables.
     """
     size = config.settings.chunk_size
-    chunks = []
+
+    blocks = []
     for page in pages:
-        name = Path(page.source).stem
-        pieces = [page.text[start:start + size] for start in range(0, len(page.text), size)]
-        for number, piece in enumerate(pieces):
-            if piece.strip():
-                chunks.append(Chunk(
-                    id=f"{name}-p{page.page}-c{number}",
-                    source=page.source,
-                    first_page=page.page,
-                    last_page=page.page,
-                    text=piece,
-                ))
+        curr = []
+        in_table = False
+
+        for line in page.text.splitlines():
+            is_table = line.strip().startswith("|")
+            if not line.strip() or is_table != in_table:
+                if curr:
+                    blocks.append((page.source, page.page, "\n".join(curr)))
+                curr = []
+            in_table = is_table
+            if line.strip():
+                curr.append(line)
+
+        # the page ended, so save what's left in curr
+        if curr:
+            blocks.append((page.source, page.page, "\n".join(curr)))
+
+    parts = []
+    for source, num, text in blocks:
+        if text.startswith("|") or len(text) <= size:
+            parts.append((source, num, text))
+            continue
+
+        piece = ""
+
+        for sentence in re.split(r"(?<=[.!?])\s+", text):
+            if piece and len(piece) + len(sentence) > size:
+                parts.append((source, num, piece))
+                piece = ""
+            piece = (piece + " " + sentence).strip()
+
+        # the block ended, so save what's left in piece
+        if piece:
+            parts.append((source, num, piece))
+
+    # print("blocks: ", len(blocks), "longest: ", max(len(text) for source, num, text in blocks))
+    # print("parts: ", len(parts), "longest: ", max(len(text) for source, num, text in parts))
+
+
+    chunks = []
+
+    for source, num, text in parts:
+        is_table = text.startswith("|")
+        joined = False
+
+        if chunks and chunks[-1].source == source:
+            last = chunks[-1]
+            last_is_table = last.text.startswith("|")
+
+            if is_table and last_is_table:
+                last.text = last.text + "\n" + text
+                joined = True
+            elif not is_table and not last_is_table and len(last.text) + len(text) <= size:
+                last.text = last.text + "\n\n" + text
+                joined = True
+
+            if joined:
+                last.last_page = num
+
+        if not joined:
+            name = Path(source).stem
+            chunks.append(Chunk(
+                id=f"{name}-p{num}-c{len(chunks)}",
+                source=source,
+                first_page=num,
+                last_page=num,
+                text=text,
+            ))
+
     return chunks
