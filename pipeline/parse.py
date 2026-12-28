@@ -19,6 +19,9 @@ from pathlib import Path
 
 from helpers.shapes import Page
 
+import re
+
+
 
 def read_page_with_model(pdf_path: Path, page_number: int) -> str:
     """Read one PDF page by showing it to an AI model, and return the text.
@@ -78,4 +81,63 @@ def clean_pages(pages: list[Page]) -> list[Page]:
 
     Starter version: returns the pages unchanged.
     """
+    for page in pages:
+      kept = []
+      run = []
+
+      for line in page.text.splitlines():
+          if len(line.strip()) <= 1:
+            run.append(line)
+          else:
+              # the 5 is random, but it is small enough to removes logos and big enough to keep some 
+              # real fact that is display only in one letter/ one line
+              if len(run) < 5:  
+                  kept.extend(run)
+              run = []
+              kept.append(line)
+      if len(run) < 5:
+         kept.extend(run)
+
+      page.text = "\n".join(kept)
+
+    # check if pages first 3 lines are the same? 
+    # if it is, plan to remove them, they probably are the headers - is not useful
+    counts = {}
+    for page in pages:
+       lines = page.text.splitlines()
+       edges = lines[:3] + lines[-1:]
+
+       patterns = set()
+
+       for line in edges:
+          pattern = re.sub(r"\d+", "#", line.strip())
+          patterns.add(pattern)
+
+       for pattern in patterns:
+          key = (page.source, pattern)
+          counts[key] = counts.get(key, 0) + 1
+
+    page_totals = {}
+
+    for page in pages:
+      page_totals[page.source] = page_totals.get(page.source, 0) + 1
+
+    for page in pages:
+       total = page_totals[page.source]
+       if total == 1:
+          continue
+
+       lines = page.text.splitlines()
+       kept = []
+       for i, line in enumerate(lines):
+          is_edge = i < 3 or i == len(lines) - 1
+          pattern = re.sub(r"\d+", "#", line.strip())
+          key = (page.source, pattern)
+          repeats = counts.get(key, 0) > (total / 2)
+
+          if not (is_edge and repeats):
+             kept.append(line)
+
+       page.text = "\n".join(kept)
+
     return pages
