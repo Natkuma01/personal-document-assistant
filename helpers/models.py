@@ -126,16 +126,14 @@ def embed(texts: list[str]) -> list[list[float]]:
     """
     vectors = []
     for start in range(0, len(texts), EMBED_BATCH_SIZE):
+        # Google's free tier allows 100 embedding requests a minute, so wait between groups.
+        if start > 0:
+            time.sleep(61)
         batch = texts[start:start + EMBED_BATCH_SIZE]
         response = _with_retries(lambda: _embed_client().embeddings.create(
             model=config.EMBED_MODEL,
             input=batch,
             encoding_format="float",  # plain numbers; not every provider supports the default
-            # Added by hand so NVIDIA's embedding models work: they refuse to run unless each
-            # request says what kind of text it is. "passage" means a document chunk. (A question
-            # would ideally say "query", but this simple version sends "passage" for everything.)
-            # Other providers ignore it or may reject it, so remove this line if you switch.
-            extra_body={"input_type": "passage"},
         ))
         requests["embedding"] += 1
         # Providers don't always send results back in order, so sort by each

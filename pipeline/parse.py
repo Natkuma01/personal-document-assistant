@@ -18,8 +18,12 @@ then `python run_eval.py --label "what you changed"`.
 from pathlib import Path
 
 from helpers.shapes import Page
+from helpers import models
 
 import re
+import pypdfium2 as pdfium
+import base64
+import io
 
 
 
@@ -51,10 +55,26 @@ def read_page_with_model(pdf_path: Path, page_number: int) -> str:
 
     Starter version: not built yet.
     """
-    raise NotImplementedError(
-        "read_page_with_model is not built yet. That is part of Milestone 1. "
-        "Until then, leave pages_to_read_with_model empty in settings.toml."
-    )
+
+    pdf = pdfium.PdfDocument(pdf_path)
+    page = pdf[page_number - 1]
+    image = page.render(scale=2).to_pil()   # random select the scale
+    # image.show()
+
+    buffer = io.BytesIO()
+    image.save(buffer, format="PNG")
+    picture = base64.b64encode(buffer.getvalue()).decode()
+    # uncomment the code below to check if it can get the PNG as text
+    # print(picture[:11])  
+
+    prompt = ("Copy all the text on this page as Markdown. " 
+              "Write every table as a Markdown table, one row per line, with | between the cells.")
+    messages = [{
+       "role": "user", "content": [{"type": "text", "text": prompt},
+                                   {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{picture}"}},]
+    }]
+
+    return models.chat(messages, max_tokens=3000)
 
 
 def clean_pages(pages: list[Page]) -> list[Page]:

@@ -1,1 +1,8 @@
 "id","question","expected_answer","expected_phrase","sources","notes"
+"q01","When did Natalie graduate with her Computer Science degree?","June 2026, from Southern New Hampshire University.","June 2026","01-timeline.pdf#1","table"
+"q02","What is her GPA?","3.95 out of 4.0 at Southern New Hampshire University. She graduated Summa Cum Laude.","3.95","01-timeline.pdf#1",""
+"q03","Has she completed any internships?","Yes, two. She was a Software Engineering Intern at the American College of Radiology (ACR) and a volunteer Frontend Developer Intern at Remora.","American College of Radiology","01-timeline.pdf#1","table"
+"q04","What job positions is she currently looking for?","Full-stack Software Engineer, Forward Deployed Engineer, or Machine Learning or AI Intern. She is also open to only frontend or only backend roles.","Forward Deployed Engineer","09-recruiter-faq.md#1",""
+"q05","Is she legally authorized to work in the United States?","Yes. She doesn't need visa sponsorship now or in the future.","authorized","09-recruiter-faq.md#1",""
+"q06","What courses has she taken that are relevant to software engineering?","At SNHU she took courses such as Data Structures and Algorithms, Full Stack Development I, Client/Server Development and Software Testing, Automation and Quality Assurance.","Data Structures and Algorithms","10-what-ive-studied.md#1",""
+"q07","How does she use AI tools in her daily life?","She uses Claude Code and GitHub Copilot daily. She uses AI for software development, learning, writing and research, and she verifies what it gives her.","Claude Code","08-how-i-use-ai.md#1",""
