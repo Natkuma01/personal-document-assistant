@@ -27,4 +27,23 @@ def retrieval_scores(found: list[Chunk], expected: list[Source]) -> tuple[float 
     Starter version: returns (None, None), which leaves both columns of the
     results table blank.
     """
-    return None, None
+    # RECALL - count teh expected PLACES that were found
+    places_found = 0
+    for place in expected:
+        for chunk in found:
+            if (chunk.source == place.source) and (chunk.first_page <= place.first_page <= chunk.last_page):
+                places_found += 1
+                break
+
+    # PRECISION - count the CHUNKS that are relevant
+    relevant_chunks = 0
+    for chunk in found:
+        for place in expected:
+            if (chunk.source == place.source) and (chunk.first_page <= place.first_page <= chunk.last_page):
+                relevant_chunks += 1
+                break
+
+    recall = places_found / len(expected)
+    precision = relevant_chunks / len(found) if found else 0
+    
+    return recall, precision

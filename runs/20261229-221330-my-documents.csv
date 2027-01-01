@@ -1,0 +1,33 @@
+"id","question","expected_answer","answer","said_covered","cited","expected_sources","retrieved","recall","precision","checks","judge","seconds","error"
+"q01","When did Natalie graduate with her Computer Science degree?","June 2026, from Southern New Hampshire University.","Natalie graduated with her B.S. in Computer Science from Southern New Hampshire University in June 2026.","True","","01-timeline.pdf#1","01-timeline.pdf#1; 01-timeline.pdf#1; 07-career-change.md#1; 09-recruiter-faq.md#1","","","phrase_match=pass","","6.5",""
+"q02","What is her GPA?","3.95 out of 4.0 at Southern New Hampshire University. She graduated Summa Cum Laude.","Based on the text provided, there is no mention of her GPA.","True","","01-timeline.pdf#1","02-acr.md#1; 03-codepath.md#1; 03-codepath.md#1; 03-codepath.md#1","","","phrase_match=fail","","1.2",""
+"q03","Has she completed any internships?","Yes, two. She was a Software Engineering Intern at the American College of Radiology (ACR) and a volunteer Frontend Developer Intern at Remora.","Based on the document provided, there is no mention of Natalie completing any internships. The document details her education, tech work, projects, restaurant jobs, and certificates, but internships are not listed in this excerpt.","True","","01-timeline.pdf#1","01-timeline.pdf#1; 01-timeline.pdf#1; 01-timeline.pdf#1; 02-acr.md#1","","","phrase_match=fail","","1.6",""
+"q04","What job positions is she currently looking for?","Full-stack Software Engineer, Forward Deployed Engineer, or Machine Learning or AI Intern. She is also open to frontend or backend roles.","Based on the provided documents, Natalie is currently looking for the following roles:
+
+* **Full-stack Software Engineer**
+* **Forward Deployed Engineer (FDE)**
+* **Machine Learning or AI Intern** (For ML and AI, she is only looking for internships.)","True","","09-recruiter-faq.md#1","09-recruiter-faq.md#1; 02-acr.md#1; 03-codepath.md#1; 03-codepath.md#1","","","phrase_match=pass","","1.2",""
+"q05","Is she legally authorized to work in the United States?","Yes. She doesn't need visa sponsorship now or in the future.","Yes, Natalie is authorized to work in the US, and she does not need visa sponsorship now or in the future.","True","","09-recruiter-faq.md#1","09-recruiter-faq.md#1; 05-homicide-clearance.md#1; 05-homicide-clearance.md#1; 07-career-change.md#1","","","phrase_match=pass","","3.6",""
+"q06","What courses has she taken that are relevant to software engineering?","At SNHU she took courses such as Data Structures and Algorithms, Full Stack Development I, Client/Server Development and Software Testing, Automation and Quality Assurance.","Based on the provided documents, Natalie studied computer science at Southern New Hampshire University (SNHU) with a concentration in **Software Engineering**. 
+
+While the text mentions these courses are ""on writing and building software,"" the provided snippets do not list the specific titles or names of those individual courses. However, they indicate that she took programming and software development courses as part of her SNHU computer science and software engineering studies.","True","","10-what-ive-studied.md#1","10-what-ive-studied.md#1; 01-timeline.pdf#1; 02-acr.md#1; 07-career-change.md#1","","","phrase_match=fail","","1.3",""
+"q07","How does she use AI tools in her daily life?","She uses Claude Code and GitHub Copilot daily. She uses AI for software development, learning, writing and research, and she verifies what it gives her.","Based on the provided text, Natalie uses AI tools in her daily life for the following purposes:
+
+* **Research & Personal Projects:** 
+  * Researching unfamiliar topics.
+  * Comparing different tools, technologies, and approaches.
+  * Brainstorming and planning new software projects.
+* **Experimentation & Development:** 
+  * Experimenting with AI-powered applications.
+  * Exploring how AI can be integrated into real-world products.
+  * Using specific coding and development tools like **Claude Code** and **GitHub Copilot** on a daily basis.
+* **Productivity & Organization:** 
+  * Improving daily productivity.
+  * Organizing tasks using AI tools.","True","","08-how-i-use-ai.md#1","08-how-i-use-ai.md#1; 07-career-change.md#1; 08-how-i-use-ai.md#1; 08-how-i-use-ai.md#1","","","phrase_match=pass","","1.7",""
+"q08","What was Natalie's role at Koyo, and when did she work there?","Restaurant Manager, from 2023 to 2024.","Based on the provided text, the document mentions that Natalie worked in New York restaurants and that her roles and the years for each job are in her timeline document. However, the specific text provided cuts off under ""Restaurants where I worked"" and does not mention Koyo or the dates she worked there.","True","","01-timeline.pdf#2","02-acr.md#1; 03-codepath.md#1; 06-restaurant-career.md#1; 07-career-change.md#1","","","phrase_match=fail","","1.3",""
+"q09","When did Natalie earn her AWS Certified Cloud Practitioner certificate?","January 13, 2026.","Natalie earned her AWS Certified Cloud Practitioner certificate on January 13, 2026.","True","","01-timeline.pdf#2","01-timeline.pdf#2; 01-timeline.pdf#2; 06-restaurant-career.md#1; 09-recruiter-faq.md#1","","","phrase_match=pass","","2.3",""
+"q10","Which model won in Natalie's Spaceship Titanic project, and how accurate was it?","HistGradientBoosting won, with 81.9% holdout accuracy.","Based on the provided document, the text mentions that **HistGradientBoosting** is used (under the heading ""How HistGradientBoosting works""), which indicates it is the winning/used model for her project. 
+
+However, the provided text **does not state the accuracy** of the model (it only mentions that ""the percentage in the app comes from the data I used for training"" and estimates your chance of being transported).","True","","04-spaceship-titanic.md#1","04-spaceship-titanic.md#1; 04-spaceship-titanic.md#1; 02-acr.md#1; 03-codepath.md#1","","","phrase_match=fail","","1.4",""
+"q11","What is Natalie's expected salary?","The documents do not say.","Based on the provided text, there is no mention of Natalie's expected salary.","True","","","04-spaceship-titanic.md#1; 05-homicide-clearance.md#1; 02-acr.md#1; 02-acr.md#1","","","phrase_match=fail","","1.0",""
+"q12","Who are Natalie's references?","The documents do not say.","Based on the documents provided, there is no mention of Natalie's references.","True","","","01-timeline.pdf#1; 02-acr.md#1; 03-codepath.md#1; 04-spaceship-titanic.md#1","","","phrase_match=fail","","3.4",""

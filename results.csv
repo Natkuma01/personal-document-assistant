@@ -1,2 +1,4 @@
 "when","label","questions","recall","precision","phrase_match","declined_correctly","supported","answers_question","seconds","tokens","est_cost","settings"
 "2026-12-18 12:57","starter","18","","","0.40","0.00","","","87","17835","0.0000","chunk_size=500 top_k=4 search_mode=shared_words pages_to_read_with_model=0 llm=qwen/qwen4-35b-a3b embed=nvidia/nemotron-3.5-embed-1b judge=qwen/qwen4-35b-a3b"
+"2026-12-29 22:13","my documents","12","","","0.50","0.00","","","27","5707","0.0000","chunk_size=500 top_k=4 search_mode=shared_words pages_to_read_with_model=2 llm=gemini-3.5-flash-lite embed=gemini-embedding-2 judge=gemini-3.5-flash-lite"
+"2027-01-01 15:03","shared words","12","0.80","0.38","0.50","0.00","","","15","5756","0.0000","chunk_size=500 top_k=4 search_mode=shared_words pages_to_read_with_model=2 llm=gemini-3.5-flash-lite embed=gemini-embedding-2 judge=gemini-3.5-flash-lite"

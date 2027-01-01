@@ -8,7 +8,7 @@ Fill in each section in your own words. Keep the whole write-up to about one pag
 
 ## Why my chunks are this size
 
-*One sentence: the chunk_size you chose in settings.toml, and why. (Milestone 1)*
+I kept chunk_size at 500 characters because most of my chunks then stay on one topic, so a fact is easier to find, but they are still long enough to make sense on their own.
 
 ## How it scores
 

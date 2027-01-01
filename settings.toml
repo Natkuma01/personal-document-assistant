@@ -9,7 +9,7 @@
 # in the documents folder, write your questions in questions.csv, and
 # change these two lines to "documents" and "questions.csv".
 documents_folder = "documents"
-questions_file = "sample_questions.csv"
+questions_file = "questions.csv"
 
 # ---------- Milestone 1: Documents ----------
 # How many characters go in one chunk.
