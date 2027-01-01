@@ -13,6 +13,7 @@ search by meaning, measure it, then add one improvement and measure again.
 from helpers import config
 from helpers.shapes import Chunk
 from pipeline import store
+from pipeline.embed import embed
 
 
 def search(question: str, k: int) -> list[Chunk]:
@@ -54,8 +55,8 @@ def search_by_meaning(question: str, k: int) -> list[Chunk]:
 
     Starter version: not built yet.
     """
-    raise NotImplementedError('search_by_meaning is not built yet. That is Milestone 2. '
-                              'Set search_mode back to "shared_words" in settings.toml.')
+    vector = embed([question])[0]
+    return store.search_by_meaning(vector, k)
 
 
 def search_improved(question: str, k: int) -> list[Chunk]:
@@ -79,5 +80,18 @@ def search_improved(question: str, k: int) -> list[Chunk]:
 
     Starter version: not built yet.
     """
-    raise NotImplementedError('search_improved is not built yet. That is Milestone 2. '
-                              'Set search_mode back to "shared_words" or "meaning" in settings.toml.')
+    by_meaning = search_by_meaning(question, 10)
+    by_keyword = store.search_by_keyword(question, 10)
+
+    points = {}
+    chunks = {}
+    for results in (by_meaning, by_keyword):
+        for position, chunk in enumerate(results, start=1):
+            points[chunk.id] = points.get(chunk.id, 0) + 1 / (60 + position)
+            chunks[chunk.id] = chunk
+
+    for chunk in chunks.values():
+        chunk.score = points[chunk.id]
+
+    best_first = sorted(chunks.values(), key=lambda chunk: chunk.score, reverse=True)
+    return best_first[:k]

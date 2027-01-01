@@ -4,7 +4,7 @@ Fill in each section in your own words. Keep the whole write-up to about one pag
 
 ## My documents and who the assistant is for
 
-*What your documents are, how many there are, and who would ask the assistant questions about them.*
+I have 10 documents about me: a PDF timeline with my dates, jobs and certificates, and nine Markdown files about my internship, teaching, projects, restaurant career, studies and how I use AI. The assistant is for recruiters who visit my portfolio and want to ask about my background.
 
 ## Why my chunks are this size
 
@@ -16,7 +16,7 @@ I kept chunk_size at 500 characters because most of my chunks then stay on one t
 
 ## Which version is better, and why
 
-*Name the two versions you compared, by their labels in results.csv. Say which one is better and give the scores that show it. Then say why you think it turned out that way.*
+I compared "search by meaning" with "hybrid search", which adds keyword search. Search by meaning is better: recall was 1.00 and hybrid got 0.90, precision was 0.70 and hybrid got 0.60, and phrase_match was 1.00 and hybrid got 0.90. For my question about Koyo, hybrid pushed the right passage out of the top 4. I think common words like "Natalie" and "work" gave extra points to passages that didn't have the answer. My test has only 10 questions with answers, so one question changes recall and phrase_match by 0.10.
 
 ## Where it still fails
 

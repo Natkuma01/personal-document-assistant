@@ -1,0 +1,54 @@
+"id","question","expected_answer","answer","said_covered","cited","expected_sources","retrieved","recall","precision","checks","judge","seconds","error"
+"q01","When did Natalie graduate with her Computer Science degree?","June 2026, from Southern New Hampshire University.","Based on the timeline provided, Natalie graduated with her B.S. Computer Science from Southern New Hampshire University in **June 2026** (having started in January 2024).","True","","01-timeline.pdf#1","01-timeline.pdf#1; 10-what-ive-studied.md#1; 09-recruiter-faq.md#1; 01-timeline.pdf#1","1.0","0.5","phrase_match=pass","","4.3",""
+"q02","What is her GPA?","3.95 out of 4.0 at Southern New Hampshire University. She graduated Summa Cum Laude.","Based on the information provided, her GPA was **3.95 out of 4.0** (from Southern New Hampshire University).","True","","01-timeline.pdf#1","01-timeline.pdf#1; 01-timeline.pdf#1; 07-career-change.md#1; 10-what-ive-studied.md#1","1.0","0.5","phrase_match=pass","","3.8",""
+"q03","Has she completed any internships?","Yes, two. She was a Software Engineering Intern at the American College of Radiology (ACR) and a volunteer Frontend Developer Intern at Remora.","Yes, Natalie has completed (or is scheduled to complete) the following internships, based on the provided text:
+
+1. **American College of Radiology (ACR)** – Software Engineering Intern (May to August 2026, remote)
+2. **Remora, LLC** – Frontend Developer Intern, volunteer (July to September 2025, remote)","True","","01-timeline.pdf#1","01-timeline.pdf#1; 01-timeline.pdf#1; 07-career-change.md#1; 01-timeline.pdf#1","1.0","0.75","phrase_match=pass","","4.3",""
+"q04","What job positions is she currently looking for?","Full-stack Software Engineer, Forward Deployed Engineer, or Machine Learning or AI Intern. She is also open to only frontend or only backend roles.","Based on the document, Natalie is currently looking for the following job positions:
+
+* **Full-stack Software Engineer** (she is also happy to focus on only frontend or only backend)
+* **Forward Deployed Engineer (FDE)**
+* **Machine Learning or AI Intern** (for ML and AI, she is only looking for internships)","True","","09-recruiter-faq.md#1","09-recruiter-faq.md#1; 09-recruiter-faq.md#1; 09-recruiter-faq.md#1; 09-recruiter-faq.md#1","1.0","1.0","phrase_match=pass","","2.6",""
+"q05","Is she legally authorized to work in the United States?","Yes. She doesn't need visa sponsorship now or in the future.","Yes. Natalie is authorized to work in the US, and she does not need visa sponsorship now or in the future.","True","","09-recruiter-faq.md#1","09-recruiter-faq.md#1; 09-recruiter-faq.md#1; 09-recruiter-faq.md#1; 01-timeline.pdf#2","1.0","0.75","phrase_match=pass","","5.2",""
+"q06","What courses has she taken that are relevant to software engineering?","At SNHU she took courses such as Data Structures and Algorithms, Full Stack Development I, Client/Server Development and Software Testing, Automation and Quality Assurance.","Based on the document provided, Natalie has taken the following courses relevant to software engineering (categorized by how they appear in her studies):
+
+**Programming and Software Development Courses at SNHU:**
+* Software Development Lifecycle
+* System Analysis and Design
+* Software Testing, Automation and Quality Assurance
+* Emerging Systems Architectures and Technologies
+* Current and Emerging Trends in Computer Science
+* Computer Science Capstone
+
+**Security Courses at SNHU (relevant to secure software engineering):**
+* Software Security
+* Secure Coding
+* Software Reverse Engineering
+
+**Courses Listed as Favorites (includes app, web, and systems development):**
+* Foundation in App Development
+* Programming Languages
+* Data Structures and Algorithms: Analysis and Design
+* Client/Server Development
+* Full Stack Development I
+* Mobile Architecture and Programming
+* UI/UX Design and Development
+* Computer Graphics and Visualization
+
+**Subjects Gained Through Credit for Prior Learning:**
+* Introduction to Python Programming
+* Introduction to Relational Databases
+* Computer Architecture","True","","10-what-ive-studied.md#1","10-what-ive-studied.md#1; 10-what-ive-studied.md#1; 10-what-ive-studied.md#1; 10-what-ive-studied.md#1","1.0","1.0","phrase_match=pass","","4.6",""
+"q07","How does she use AI tools in her daily life?","She uses Claude Code and GitHub Copilot daily. She uses AI for software development, learning, writing and research, and she verifies what it gives her.","Based on the provided document, Natalie uses AI tools in her daily life for the following purposes:
+
+* **Daily development:** She uses **Claude Code** and **GitHub Copilot** daily.
+* **Research and learning:** She uses AI to research unfamiliar topics, compare different tools, technologies, and approaches, and acts as a ""learning partner"" to learn faster and explore different perspectives.
+* **Project planning:** She uses AI to brainstorm and plan new software projects.
+* **Experimentation:** She experiments with AI-powered applications and explores how AI can be integrated into real-world products.
+* **Productivity:** She uses AI tools to improve her daily productivity and organize tasks.","True","","08-how-i-use-ai.md#1","08-how-i-use-ai.md#1; 07-career-change.md#1; 08-how-i-use-ai.md#1; 08-how-i-use-ai.md#1","1.0","0.75","phrase_match=pass","","5.1",""
+"q08","What was Natalie's role at Koyo, and when did she work there?","Restaurant Manager, from 2023 to 2024.","At Koyo, Natalie's job position was **Restaurant Manager**, and she worked there from **2023 to 2024**.","True","","01-timeline.pdf#2","09-recruiter-faq.md#1; 09-recruiter-faq.md#1; 01-timeline.pdf#1; 01-timeline.pdf#2","1.0","0.25","phrase_match=pass","","3.5",""
+"q09","When did Natalie earn her AWS Certified Cloud Practitioner certificate?","January 13, 2026.","According to your timeline, you earned your AWS Certified Cloud Practitioner (CLF-C02) certificate on **January 13, 2026**.","True","","01-timeline.pdf#2","01-timeline.pdf#2; 01-timeline.pdf#1; 01-timeline.pdf#2; 09-recruiter-faq.md#1","1.0","0.5","phrase_match=pass","","3.0",""
+"q10","Which model won in Natalie's Spaceship Titanic project, and how accurate was it?","HistGradientBoosting won, with 81.9% holdout accuracy.","Based on the document provided, the **HistGradientBoosting** model won, with an accuracy of **81.9% holdout accuracy**.","True","","04-spaceship-titanic.md#1","04-spaceship-titanic.md#1; 04-spaceship-titanic.md#1; 04-spaceship-titanic.md#1; 04-spaceship-titanic.md#1","1.0","1.0","phrase_match=pass","","2.5",""
+"q11","What is Natalie's expected salary?","The documents do not say.","Based on the provided document, there is no mention of Natalie's expected salary.","True","","","09-recruiter-faq.md#1; 09-recruiter-faq.md#1; 09-recruiter-faq.md#1; 09-recruiter-faq.md#1","","","phrase_match=fail","","2.5",""
+"q12","Who are Natalie's references?","The documents do not say.","Based on the provided documents, there is no mention of Natalie's references.","True","","","09-recruiter-faq.md#1; 09-recruiter-faq.md#1; 01-timeline.pdf#1; 09-recruiter-faq.md#1","","","phrase_match=fail","","2.6",""

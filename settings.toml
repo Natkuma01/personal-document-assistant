@@ -27,7 +27,7 @@ pages_to_read_with_model = ["01-timeline.pdf#1", "01-timeline.pdf#2"]
 top_k = 4
 
 # Which search to use: "shared_words", "meaning" or "improved".
-search_mode = "shared_words"
+search_mode = "meaning"
 
 # ---------- The app ----------
 app_title = "Document Assistant"
